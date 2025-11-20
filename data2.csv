@@ -1,0 +1,6 @@
+name,position,completed_tasks,performance,skills,team,experience_years
+Ivan Petrov,Backend Developer,50,4.6,"Python, Django, PostgreSQL, Docker",API Team,4
+Olga Smirnova,Frontend Developer,42,4.8,"React, TypeScript, Redux, CSS",Web Team,5
+Sergey Kuznetsov,Data Scientist,35,4.5,"Python, ML, SQL, Pandas",AI Team,4
+Elena Ivanova,DevOps Engineer,55,5.0,"AWS, Kubernetes, Terraform, Ansible",Infrastructure Team,7
+Anna Popova,QA Engineer,38,4.4,"Selenium, Jest, Cypress, Postman",Testing Team,3
