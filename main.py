@@ -1,16 +1,28 @@
-# This is a sample Python script.
+import argparse
+import os
+import csv
+from reports.performance import PerformanceReport
+from tabulate import tabulate
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--files', nargs='+', required=True, help='CSV files with data')
+    parser.add_argument('--report', required=True, help='Report name')
+    args = parser.parse_args()
 
+    data = []
+    for file in args.files:
+        if not os.path.exists(file):
+            print(f"File not found: {file}")
+            continue
+        with open(file, newline='', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            data.extend(list(reader))
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+    if args.report == 'performance':
+        report = PerformanceReport(data)
+        report_table = report.generate()
+        print(tabulate(report_table, headers="keys", tablefmt="grid"))
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if __name__ == "__main__":
+    main()
